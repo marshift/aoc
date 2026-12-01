@@ -2,7 +2,7 @@
 	"useTabs": true,
 	"lineWidth": 120,
 	"plugins": [
-		"https://plugins.dprint.dev/typescript-0.95.13.wasm",
-		"https://plugins.dprint.dev/json-0.21.0.wasm"
+		"npm:@dprint/typescript@0.101.0",
+		"npm:@dprint/json@0.26.0"
 	]
 }
