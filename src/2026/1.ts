@@ -38,4 +38,14 @@ export const part1: Part = (input) => {
 };
 
 export const part2: Part = (input) => {
+	const ids = input.split("\n");
+	const occurances: Record<string, number> = {};
+
+	for (const id of ids) {
+		if (id in occurances) occurances[id]++;
+		else occurances[id] = 1;
+	}
+
+	const top3 = Object.entries(occurances).sort(([, a], [, b]) => a - b).slice(0, 3).map((o) => Number(o[0]));
+	return top3.reduce((a, b) => a * b);
 };
