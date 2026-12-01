@@ -24,28 +24,19 @@ const testInput = `
 76
 `.trim();
 
-export const part1: Part = (input) => {
-	const ids = input.split("\n");
+function solve(input: string, compareFunc: (a: number, b: number) => number) {
 	const occurances: Record<string, number> = {};
-
-	for (const id of ids) {
-		if (id in occurances) occurances[id]++;
-		else occurances[id] = 1;
+	for (const id of input.split("\n")) {
+		occurances[id] ??= 0;
+		occurances[id]++;
 	}
 
-	const top3 = Object.entries(occurances).sort(([, a], [, b]) => b - a).slice(0, 3).map((o) => Number(o[0]));
-	return top3.reduce((a, b) => a * b);
-};
+	return Object.entries(occurances)
+		.sort((a, b) => compareFunc(a[1], b[1]))
+		.slice(0, 3)
+		.map((o) => Number(o[0]))
+		.reduce((a, b) => a * b);
+}
 
-export const part2: Part = (input) => {
-	const ids = input.split("\n");
-	const occurances: Record<string, number> = {};
-
-	for (const id of ids) {
-		if (id in occurances) occurances[id]++;
-		else occurances[id] = 1;
-	}
-
-	const top3 = Object.entries(occurances).sort(([, a], [, b]) => a - b).slice(0, 3).map((o) => Number(o[0]));
-	return top3.reduce((a, b) => a * b);
-};
+export const part1: Part = (input) => solve(input, (a, b) => b - a);
+export const part2: Part = (input) => solve(input, (a, b) => a - b);
