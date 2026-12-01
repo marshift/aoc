@@ -25,13 +25,13 @@ const testInput = `
 `.trim();
 
 function solve(input: string, compareFunc: (a: number, b: number) => number) {
-	const occurances: Record<string, number> = {};
+	const occurrences: Record<string, number> = {};
 	for (const id of input.split("\n")) {
-		occurances[id] ??= 0;
-		occurances[id]++;
+		occurrences[id] ??= 0;
+		occurrences[id]++;
 	}
 
-	return Object.entries(occurances)
+	return Object.entries(occurrences)
 		.sort((a, b) => compareFunc(a[1], b[1]))
 		.slice(0, 3)
 		.map((o) => Number(o[0]))
