@@ -2,7 +2,13 @@ import type { Part } from "#shared/runner.ts";
 
 const WAYPOINTS = "roygbv";
 
-function getDistance(input: string) {
+export const part1: Part = (input) => {
+	const testInputs = [
+		"roygbv", // 11
+		"vbgyor", // 30
+		"vvvvvv", // 35
+	];
+
 	let currIdx = 0;
 	let distance = 0;
 
@@ -17,17 +23,16 @@ function getDistance(input: string) {
 	}
 
 	return distance;
-}
-
-export const part1: Part = (input) => {
-	const testInputs = [
-		"roygbv", // 11
-		"vbgyor", // 30
-		"vvvvvv", // 35
-	];
-
-	return getDistance(input);
 };
 
 export const part2: Part = (input) => {
+	const testInputs = [
+		"rybryb", // 32 (too short for this solution)
+		"vrvbvg", // 33 (too short for this solution)
+
+		"groovyyoyo", // 55 (He's GROOVY, and never GLOOBY!)
+		"roygbvroygbvroygbv", // 103
+	];
+
+	return input.length * WAYPOINTS.length - (WAYPOINTS.length - 1);
 };
