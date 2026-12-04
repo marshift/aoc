@@ -8,10 +8,19 @@ const testInput = `
 .##.#
 `.trim();
 
-export const part1: Part = (input) => {
+function parseGrid(input: string) {
 	const grid = input.split("\n").map((r) => r.split(""));
-	const rows = grid.length;
-	const cols = grid[0].length;
+	return {
+		grid,
+		rows: grid.length,
+		cols: grid[0].length,
+	};
+}
+
+const isTree = (char: string) => char === "#";
+
+export const part1: Part = (input) => {
+	const { grid, rows, cols } = parseGrid(input);
 
 	let count = 0;
 	for (let y = 0; y < rows; y++) {
@@ -23,7 +32,7 @@ export const part1: Part = (input) => {
 						grid[y][x + size], // Top right
 						grid[y + size][x], // Bottom left
 						grid[y + size][x + size], // Bottom right
-					].every((corner) => corner === "#")
+					].every(isTree)
 				) count++;
 			}
 		}
