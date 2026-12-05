@@ -7,10 +7,8 @@ const generateOps = (input: string): Array<(curr: number) => number> => input.sp
 	if (raw.match(/^\d$/)) {
 		const value = Number(raw);
 		return (curr) => curr === 0 ? value : Number(`${curr}${value}`);
-	} else if (raw.match(/^\*\d$/)) {
-		return (curr) => curr * Number(raw[1]);
-	} else if (raw.match(/^\/\d$/)) {
-		return (curr) => Math.floor(curr / Number(raw[1]));
+	} else if (raw.match(/^(\*|\/)\d$/)) {
+		return (curr) => Math.floor(eval([curr, ...raw].join("")));
 	} else if (raw.match(/^\d->\d$/)) {
 		return (curr) => Number(String(curr).replaceAll(raw[0], raw[3]));
 	} else if (raw === "oct") {
