@@ -25,7 +25,7 @@ export const part1: Part = (input) => {
 	let count = 0;
 	for (let y = 0; y < rows; y++) {
 		for (let x = 0; x < cols; x++) {
-			for (let size = 1; y + size < rows && x + size < cols; size++) {
+			for (let size = 1; size < Math.min(cols - x, rows - y); size++) {
 				if (
 					[
 						grid[y][x], // Top left
@@ -42,4 +42,32 @@ export const part1: Part = (input) => {
 };
 
 export const part2: Part = (input) => {
+	const { grid, rows, cols } = parseGrid(input);
+
+	const points = new Set<string>();
+	for (let y = 0; y < cols; y++) {
+		for (let x = 0; x < rows; x++) {
+			if (isTree(grid[y][x])) points.add(`${x},${y}`);
+		}
+	}
+
+	let count = 0;
+	for (let y = 0; y < rows; y++) {
+		for (let x = 0; x < cols; x++) {
+			for (let size = 1; size < Math.max(cols, rows); size++) {
+				for (let rot = 0; rot < size; rot++) {
+					if (
+						[
+							`${x},${y}`, // Top left
+							`${x + size - rot},${y + rot}`, // Top right
+							`${x - rot},${y + size - rot}`, // Bottom left
+							`${x + size - rot * 2},${y + size}`, // Bottom right
+						].every((s) => points.has(s))
+					) count++;
+				}
+			}
+		}
+	}
+
+	return count;
 };
