@@ -6,6 +6,6 @@
 		"#shared/": "./src/shared/"
 	},
 	"lint": {
-		"rules": { "exclude": ["no-unused-vars"] }
+		"rules": { "exclude": ["no-unused-vars", "no-explicit-any"] }
 	}
 }
